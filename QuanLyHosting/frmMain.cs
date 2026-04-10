@@ -14,6 +14,7 @@ namespace QuanLyHosting
         public frmMain()
         {
             InitializeComponent();
+
         }
 
         private void thôngTinToolStripMenuItem_Click(object sender, EventArgs e)
@@ -90,70 +91,30 @@ namespace QuanLyHosting
 
         private void MoFormCon(Type typeForm)
         {
-            // Quét xem form đó mở chưa, mở rồi thì lôi lên mặt tiền
-            foreach (Form f in this.MdiChildren)
+            foreach (Control ctrl in panel2.Controls)
             {
-                if (f.GetType() == typeForm)
+                if (ctrl.GetType() == typeForm)
                 {
-                    f.Activate();
+                    ctrl.BringToFront();
                     return;
                 }
             }
-            // Chưa mở thì đẻ ra cái mới, nhận frmMain làm Mẹ rồi trình làng
-            Form fMoi = (Form)Activator.CreateInstance(typeForm);
-            fMoi.MdiParent = this;
-            fMoi.Show();
+
+            Form fCon = (Form)Activator.CreateInstance(typeForm);
+
+            fCon.TopLevel = false;
+            fCon.AutoScroll = true;
+            fCon.FormBorderStyle = FormBorderStyle.None;
+            fCon.Dock = DockStyle.Fill;
+            panel2.Controls.Add(fCon);
+
+            fCon.Show();
         }
 
         private void frmMain_Load(object sender, EventArgs e)
         {
             ChuaDangNhap();
             DangNhap();
-        }
-
-        private void mnuLoaiHosting_Click(object sender, EventArgs e)
-        {
-            MoFormCon(typeof(frmLoaiHosting));
-        }
-
-        private void mnuNhaCungCap_Click(object sender, EventArgs e)
-        {
-            MoFormCon(typeof(frmNhanCungCap));
-        }
-
-        private void mnuGoiHosting_Click(object sender, EventArgs e)
-        {
-            MoFormCon(typeof(frmGoiHosting));
-        }
-
-        private void mnuTenMien_Click(object sender, EventArgs e)
-        {
-            MoFormCon(typeof(frmTenMien));
-        }
-
-        private void mnuWebsite_Click(object sender, EventArgs e)
-        {
-            MoFormCon(typeof(frmWebsite));
-        }
-
-        private void mnuGiaHan_Click(object sender, EventArgs e)
-        {
-            MoFormCon(typeof(frmGiaHan));
-        }
-
-        private void mnuKhachHang_Click(object sender, EventArgs e)
-        {
-            MoFormCon(typeof(frmKhachHang));
-        }
-
-        private void mnuNhanVien_Click(object sender, EventArgs e)
-        {
-            MoFormCon(typeof(frmNhanVien));
-        }
-
-        private void mnuHoaDon_Click(object sender, EventArgs e)
-        {
-            MoFormCon(typeof(frmHoaDon));
         }
         private void DangNhap()
         {
@@ -163,54 +124,59 @@ namespace QuanLyHosting
 
             if (dangNhap.ShowDialog() == DialogResult.OK)
             {
-                // Lấy dữ liệu từ form Đăng nhập (Vì ní đã set Public rồi nên lấy được)
+                // Lấy dữ liệu từ form Đăng nhập
                 string tenDangNhap = dangNhap.txtTenDangNhap.Text;
                 string matKhau = dangNhap.txtMatKhau.Text;
 
                 // Kiểm tra rỗng
                 if (tenDangNhap.Trim() == "")
                 {
-                    MessageBox.Show("Ní chưa nhập Tên đăng nhập kìa!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Bạn chưa nhập Tên đăng nhập kìa!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     dangNhap.txtTenDangNhap.Focus();
                     goto LamLai;
                 }
                 else if (matKhau.Trim() == "")
                 {
-                    MessageBox.Show("Quên nhập Mật khẩu rồi ní ơi!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Quên nhập Mật khẩu rồi bạn ơi!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     dangNhap.txtMatKhau.Focus();
                     goto LamLai;
                 }
                 else
                 {
-                    // Lục trong CSDL xem có ông nhân viên nào tên này không
-                    var nv = context.NhanVien.Where(n => n.TenDangNhap == tenDangNhap).FirstOrDefault();
+                    // 🔥 CHỖ NÀY NÈ NÍ: Mở 1 kết nối MỚI TINH tới CSDL để check
+                    using (QLHTDbContext freshContext = new QLHTDbContext())
+                    {
+                        // Lục trong CSDL xem có ông nhân viên nào tên này không (Dùng freshContext nha)
+                        var nv = freshContext.NhanVien.Where(n => n.TenDangNhap == tenDangNhap).FirstOrDefault();
 
-                    if (nv == null)
-                    {
-                        MessageBox.Show("Tên đăng nhập không tồn tại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        dangNhap.txtTenDangNhap.Focus();
-                        goto LamLai;
-                    }
-                    else
-                    {
-                        if (BCrypt.Net.BCrypt.Verify(matKhau, nv.MatKhau))
+                        if (nv == null)
                         {
-                            hoVaTenNhanVien = nv.HoVaTen; // Lấy tên thật in ra màn hình
-
-                            // Phân quyền
-                            if (nv.QuyenHan == 1)
-                                QuyenQuanLy();
-                            else
-                                QuyenNhanVien();
-                            MessageBox.Show($"Chào mừng {hoVaTenNhanVien} đã đăng nhập thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            MessageBox.Show("Tên đăng nhập không tồn tại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            dangNhap.txtTenDangNhap.Focus();
+                            goto LamLai;
                         }
                         else
                         {
-                            MessageBox.Show("Mật khẩu sai bét rồi ní!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                            dangNhap.txtMatKhau.Focus();
-                            goto LamLai;
+                            if (BCrypt.Net.BCrypt.Verify(matKhau, nv.MatKhau))
+                            {
+                                hoVaTenNhanVien = nv.HoVaTen; // Lấy tên thật in ra màn hình
+                                QLHTDbContext.taiKhoanDangDung = nv.TenDangNhap;
+
+                                // Phân quyền
+                                if (nv.QuyenHan == 1)
+                                    QuyenQuanLy();
+                                else
+                                    QuyenNhanVien();
+                                MessageBox.Show($"Chào mừng {hoVaTenNhanVien} đã đăng nhập thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            }
+                            else
+                            {
+                                MessageBox.Show("Mật khẩu sai bét rồi ní!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                dangNhap.txtMatKhau.Focus();
+                                goto LamLai;
+                            }
                         }
-                    }
+                    } // Kết thúc using -> Tự động đóng kết nối mới
                 }
             }
             else // NẾU BẤM NÚT HỦY BỎ
@@ -218,15 +184,60 @@ namespace QuanLyHosting
                 ChuaDangNhap(); // Trở về trạng thái khóa toàn tập
             }
         }
-        private void mnuDangNhap_Click(object sender, EventArgs e)
+        private void mnuDangNhap_Click_1(object sender, EventArgs e)
         {
             DangNhap();
         }
 
-        private void mnuDangXuat_Click(object sender, EventArgs e)
+        private void mnuLoaiHosting_Click_1(object sender, EventArgs e)
+        {
+            MoFormCon(typeof(frmLoaiHosting));
+        }
+
+        private void mnuNhaCungCap_Click_1(object sender, EventArgs e)
+        {
+            MoFormCon(typeof(frmNhanCungCap));
+        }
+
+        private void mnuGoiHosting_Click_1(object sender, EventArgs e)
+        {
+            MoFormCon(typeof(frmGoiHosting));
+        }
+
+        private void mnuTenMien_Click_1(object sender, EventArgs e)
+        {
+            MoFormCon(typeof(frmTenMien));
+        }
+
+        private void mnuWebsite_Click_1(object sender, EventArgs e)
+        {
+            MoFormCon(typeof(frmWebsite));
+        }
+
+        private void mnuGiaHan_Click_1(object sender, EventArgs e)
+        {
+            MoFormCon(typeof(frmGiaHan));
+        }
+
+        private void mnuKhachHang_Click_1(object sender, EventArgs e)
+        {
+            MoFormCon(typeof(frmKhachHang));
+        }
+
+        private void mnuNhanVien_Click_1(object sender, EventArgs e)
+        {
+            MoFormCon(typeof(frmNhanVien));
+        }
+
+        private void mnuHoaDon_Click_1(object sender, EventArgs e)
+        {
+            MoFormCon(typeof(frmHoaDon));
+        }
+
+        private void mnuDangXuat_Click_1(object sender, EventArgs e)
         {
             // Hỏi xác nhận cho chắc cú
-            DialogResult kq = MessageBox.Show("Ní có chắc chắn muốn đăng xuất không?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DialogResult kq = MessageBox.Show("Bạn có chắc chắn muốn đăng xuất không?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (kq == DialogResult.Yes)
             {
                 // Đóng hết các cửa sổ con đang mở
@@ -242,6 +253,71 @@ namespace QuanLyHosting
 
                 DangNhap(); // Văng cái form đăng nhập lên lại bắt đăng nhập người khác
             }
+        }
+
+        private void mnuDoiMatKhau_Click_1(object sender, EventArgs e)
+        {
+            frmDoiMatKhau f = new frmDoiMatKhau();
+            f.ShowDialog();
+        }
+
+        private void mnuThoat_Click_1(object sender, EventArgs e)
+        {
+            DialogResult kq = MessageBox.Show("Bạn có chắc chắn muốn thoát phần mềm không?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (kq == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
+
+        }
+
+        private void mnuThongKeSanPham_Click_1(object sender, EventArgs e)
+        {
+            MoFormCon(typeof(QuanLyHosting.Reports.frmThongKeSanPham));
+        }
+
+        private void mnuThongKeDoanhThu_Click_1(object sender, EventArgs e)
+        {
+            MoFormCon(typeof(QuanLyHosting.Reports.frmThongKeDoanhThu));
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+        private void mnuHuongDan_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Vui lòng xem file HDSD.pdf đính kèm trong thư mục cài đặt phần mềm!",
+                     "Hướng dẫn sử dụng",
+                     MessageBoxButtons.OK,
+                     MessageBoxIcon.Information);
+        }
+
+        private void mnuThongTin_Click(object sender, EventArgs e)
+        {
+            string thongTin = "PHẦN MỀM QUẢN LÝ HOSTING, TÊN MIỀN, WEBSITE\n\n" +
+                      "Phiên bản: 1.0 Pro\n" +
+                      "Bản quyền: © 2026 Khoa CNTT\n" +
+                      "Phát triển bởi: Quý và những người bạn\n\n" +
+                      "Đồ án môn học - Lập trình quản lý";
+
+            MessageBox.Show(thongTin,
+                            "Thông tin phần mềm",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
+        }
+
+        private void mnuLienHe_Click_1(object sender, EventArgs e)
+        {
+            string lienHe = "TỔNG ĐÀI HỖ TRỢ KỸ THUẬT 24/7\n\n" +
+                    "Hotline: 0354504037 \n" +
+                    "Email: nphuquy260@gmail.com\n" +
+                    "Zalo OA: Nguyễn Phú Quý: SDT 0354504037";
+
+            MessageBox.Show(lienHe,
+                            "Liên hệ hỗ trợ",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
         }
     }
 }

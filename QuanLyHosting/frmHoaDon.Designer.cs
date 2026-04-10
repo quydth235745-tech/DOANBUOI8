@@ -28,6 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmHoaDon));
             groupBox1 = new GroupBox();
             dataGridView = new DataGridView();
             STT = new DataGridViewTextBoxColumn();
@@ -35,7 +37,7 @@
             HoVaTenKhachHang = new DataGridViewTextBoxColumn();
             NgayLap = new DataGridViewTextBoxColumn();
             TongTienHoaDon = new DataGridViewTextBoxColumn();
-            XemChiTiet = new DataGridViewLinkColumn();
+            colXemChiTiet = new DataGridViewLinkColumn();
             btnNhap = new Button();
             btnXuatExcel = new Button();
             btnTimKiem = new Button();
@@ -44,6 +46,8 @@
             btnXoa = new Button();
             btnSua = new Button();
             btnLapHoaDon = new Button();
+            printDocument1 = new System.Drawing.Printing.PrintDocument();
+            printPreviewDialog1 = new PrintPreviewDialog();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             SuspendLayout();
@@ -64,25 +68,37 @@
             dataGridView.AllowUserToAddRows = false;
             dataGridView.AllowUserToDeleteRows = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView.BackgroundColor = Color.LightCyan;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { STT, HoVaTenNhanVien, HoVaTenKhachHang, NgayLap, TongTienHoaDon, XemChiTiet });
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { STT, HoVaTenNhanVien, HoVaTenKhachHang, NgayLap, TongTienHoaDon, colXemChiTiet });
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = SystemColors.Window;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(192, 192, 255);
+            dataGridViewCellStyle2.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dataGridView.DefaultCellStyle = dataGridViewCellStyle2;
             dataGridView.Dock = DockStyle.Fill;
             dataGridView.Location = new Point(3, 23);
             dataGridView.Name = "dataGridView";
+            dataGridView.ReadOnly = true;
             dataGridView.RowHeadersVisible = false;
             dataGridView.RowHeadersWidth = 51;
             dataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView.Size = new Size(1437, 788);
             dataGridView.TabIndex = 0;
             dataGridView.CellClick += dataGridView_CellClick;
+            dataGridView.CellContentClick += dataGridView_CellContentClick;
             // 
             // STT
             // 
-            STT.DataPropertyName = "STT";
+            STT.DataPropertyName = "ID";
             STT.FillWeight = 35.71735F;
             STT.HeaderText = "ID";
             STT.MinimumWidth = 6;
             STT.Name = "STT";
+            STT.ReadOnly = true;
             // 
             // HoVaTenNhanVien
             // 
@@ -91,6 +107,7 @@
             HoVaTenNhanVien.HeaderText = "Nhân Viên";
             HoVaTenNhanVien.MinimumWidth = 6;
             HoVaTenNhanVien.Name = "HoVaTenNhanVien";
+            HoVaTenNhanVien.ReadOnly = true;
             // 
             // HoVaTenKhachHang
             // 
@@ -99,6 +116,7 @@
             HoVaTenKhachHang.HeaderText = "Khách Hàng";
             HoVaTenKhachHang.MinimumWidth = 6;
             HoVaTenKhachHang.Name = "HoVaTenKhachHang";
+            HoVaTenKhachHang.ReadOnly = true;
             // 
             // NgayLap
             // 
@@ -107,6 +125,7 @@
             NgayLap.HeaderText = "Ngày Lập";
             NgayLap.MinimumWidth = 6;
             NgayLap.Name = "NgayLap";
+            NgayLap.ReadOnly = true;
             // 
             // TongTienHoaDon
             // 
@@ -115,16 +134,18 @@
             TongTienHoaDon.HeaderText = "Tổng tiền hóa đơn";
             TongTienHoaDon.MinimumWidth = 6;
             TongTienHoaDon.Name = "TongTienHoaDon";
+            TongTienHoaDon.ReadOnly = true;
             // 
-            // XemChiTiet
+            // colXemChiTiet
             // 
-            XemChiTiet.DataPropertyName = "XemChiTiet";
-            XemChiTiet.FillWeight = 126.439407F;
-            XemChiTiet.HeaderText = "Chi tiết";
-            XemChiTiet.MinimumWidth = 6;
-            XemChiTiet.Name = "XemChiTiet";
-            XemChiTiet.Resizable = DataGridViewTriState.True;
-            XemChiTiet.SortMode = DataGridViewColumnSortMode.Automatic;
+            colXemChiTiet.DataPropertyName = "XemChiTiet";
+            colXemChiTiet.FillWeight = 126.439407F;
+            colXemChiTiet.HeaderText = "Chi tiết";
+            colXemChiTiet.MinimumWidth = 6;
+            colXemChiTiet.Name = "colXemChiTiet";
+            colXemChiTiet.ReadOnly = true;
+            colXemChiTiet.Resizable = DataGridViewTriState.True;
+            colXemChiTiet.SortMode = DataGridViewColumnSortMode.Automatic;
             // 
             // btnNhap
             // 
@@ -172,6 +193,7 @@
             // 
             // btnInHoaDon
             // 
+            btnInHoaDon.BackColor = Color.FromArgb(192, 192, 255);
             btnInHoaDon.Font = new Font("Times New Roman", 12F);
             btnInHoaDon.ForeColor = Color.Black;
             btnInHoaDon.Location = new Point(324, 857);
@@ -179,34 +201,38 @@
             btnInHoaDon.Size = new Size(194, 46);
             btnInHoaDon.TabIndex = 24;
             btnInHoaDon.Text = "In hóa đơn...";
-            btnInHoaDon.UseVisualStyleBackColor = true;
+            btnInHoaDon.UseVisualStyleBackColor = false;
             btnInHoaDon.Click += btnInHoaDon_Click;
             // 
             // btnXoa
             // 
+            btnXoa.BackColor = Color.Red;
             btnXoa.Font = new Font("Times New Roman", 12F);
-            btnXoa.ForeColor = Color.Red;
+            btnXoa.ForeColor = Color.White;
             btnXoa.Location = new Point(688, 856);
             btnXoa.Name = "btnXoa";
             btnXoa.Size = new Size(108, 46);
             btnXoa.TabIndex = 23;
             btnXoa.Text = "Xóa";
-            btnXoa.UseVisualStyleBackColor = true;
+            btnXoa.UseVisualStyleBackColor = false;
             btnXoa.Click += btnXoa_Click;
             // 
             // btnSua
             // 
+            btnSua.BackColor = Color.DimGray;
             btnSua.Font = new Font("Times New Roman", 12F);
+            btnSua.ForeColor = Color.White;
             btnSua.Location = new Point(548, 858);
             btnSua.Name = "btnSua";
             btnSua.Size = new Size(108, 46);
             btnSua.TabIndex = 22;
             btnSua.Text = "Sửa";
-            btnSua.UseVisualStyleBackColor = true;
+            btnSua.UseVisualStyleBackColor = false;
             btnSua.Click += btnSua_Click;
             // 
             // btnLapHoaDon
             // 
+            btnLapHoaDon.BackColor = Color.FromArgb(255, 255, 192);
             btnLapHoaDon.Font = new Font("Times New Roman", 12F);
             btnLapHoaDon.ForeColor = Color.Blue;
             btnLapHoaDon.Location = new Point(92, 857);
@@ -214,13 +240,29 @@
             btnLapHoaDon.Size = new Size(194, 46);
             btnLapHoaDon.TabIndex = 21;
             btnLapHoaDon.Text = "Lập hoá đơn mới...";
-            btnLapHoaDon.UseVisualStyleBackColor = true;
+            btnLapHoaDon.UseVisualStyleBackColor = false;
             btnLapHoaDon.Click += btnLapHoaDon_Click;
+            // 
+            // printDocument1
+            // 
+            printDocument1.PrintPage += printDocument1_PrintPage;
+            // 
+            // printPreviewDialog1
+            // 
+            printPreviewDialog1.AutoScrollMargin = new Size(0, 0);
+            printPreviewDialog1.AutoScrollMinSize = new Size(0, 0);
+            printPreviewDialog1.ClientSize = new Size(400, 300);
+            printPreviewDialog1.Document = printDocument1;
+            printPreviewDialog1.Enabled = true;
+            printPreviewDialog1.Icon = (Icon)resources.GetObject("printPreviewDialog1.Icon");
+            printPreviewDialog1.Name = "printPreviewDialog1";
+            printPreviewDialog1.Visible = false;
             // 
             // frmHoaDon
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(192, 255, 255);
             ClientSize = new Size(1443, 930);
             Controls.Add(btnNhap);
             Controls.Add(btnXuatExcel);
@@ -253,11 +295,13 @@
         private Button btnXoa;
         private Button btnSua;
         private Button btnLapHoaDon;
+        private System.Drawing.Printing.PrintDocument printDocument1;
+        private PrintPreviewDialog printPreviewDialog1;
         private DataGridViewTextBoxColumn STT;
         private DataGridViewTextBoxColumn HoVaTenNhanVien;
         private DataGridViewTextBoxColumn HoVaTenKhachHang;
         private DataGridViewTextBoxColumn NgayLap;
         private DataGridViewTextBoxColumn TongTienHoaDon;
-        private DataGridViewLinkColumn XemChiTiet;
+        private DataGridViewLinkColumn colXemChiTiet;
     }
 }

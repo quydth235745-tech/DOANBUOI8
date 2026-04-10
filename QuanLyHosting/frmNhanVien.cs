@@ -29,18 +29,22 @@ namespace QuanLyHosting
             BatTatChucNang(false);
 
             // BƯỚC QUAN TRỌNG: Dùng Select để chỉ lấy những gì cần hiện lên màn hình
-            var dsHienThi = context.NhanVien
-                .Select(x => new
-                {
-                    x.ID,
-                    HoVaTen = x.HoVaTen,
-                    DienThoai = x.DienThoai,
-                    DiaChi = x.DiaChi,
-                    TenDangNhap = x.TenDangNhap,
-                    // Chuyển số 0, 1 thành chữ cho người dùng dễ đọc
-                    QuyenHan = x.QuyenHan == 1 ? "Quản trị" : "Nhân viên"
-                })
-                .ToList();
+            cboQuyenHan.Items.Clear();
+            cboQuyenHan.Items.Add("Quản trị");
+            cboQuyenHan.Items.Add("Kế toán");
+            cboQuyenHan.Items.Add("Nhân viên bán hàng");
+
+            var dsHienThi = context.NhanVien.Select(x => new
+            {
+                ID = x.ID,
+                HoVaTen = x.HoVaTen,
+                DienThoai = x.DienThoai,
+                Email = x.Email, // 👉 CHÈN THÊM DÒNG NÀY NÈ NÍ
+                DiaChi = x.DiaChi,
+                NgaySinh = x.NgaySinh,
+                TenDangNhap = x.TenDangNhap,
+                QuyenHan = x.QuyenHan == 1 ? "Quản trị" : (x.QuyenHan == 2 ? "Kế toán" : "Nhân viên bán hàng")
+            }).ToList();
 
             BindingSource bs = new BindingSource();
             bs.DataSource = dsHienThi;
@@ -56,18 +60,14 @@ namespace QuanLyHosting
             dataGridView.Columns["QuyenHan"].HeaderText = "Quyền hạn";
 
             // Ẩn cột ID nếu ní không muốn hiện
-            if (dataGridView.Columns["ID"] != null) dataGridView.Columns["ID"].Visible = false;
+            if (dataGridView.Columns["ID"] != null) dataGridView.Columns["STT"].Visible = false;
 
             // Binding dữ liệu ngược lại TextBox (để click vào dòng là hiện lên ô nhập)
             txtHoVaTen.DataBindings.Clear();
             txtHoVaTen.DataBindings.Add("Text", bs, "HoVaTen", false, DataSourceUpdateMode.Never);
 
             // Nạp lại danh sách vào ComboBox (đảm bảo không bị trống)
-            if (cboQuyenHan.Items.Count == 0)
-            {
-                cboQuyenHan.Items.Add("Quản trị");
-                cboQuyenHan.Items.Add("Nhân viên");
-            }
+
         }
 
         private void BatTatChucNang(bool giaTri)
@@ -77,6 +77,8 @@ namespace QuanLyHosting
             txtHoVaTen.Enabled = giaTri;
             txtDienThoai.Enabled = giaTri;
             txtDiaChi.Enabled = giaTri;
+            txtEmail.Enabled = giaTri;
+            dateNgaySinh.Enabled = giaTri;
             txtTenDangNhap.Enabled = giaTri;
             txtMatKhau.Enabled = giaTri;
             cboQuyenHan.Enabled = giaTri;
@@ -98,6 +100,8 @@ namespace QuanLyHosting
                     Họ_Tên = x.HoVaTen,
                     SĐT = x.DienThoai,
                     Địa_Chỉ = x.DiaChi,
+                    Email = x.Email,
+                    Ngay_Sinh = x.NgaySinh,
                     Tài_Khoản = x.TenDangNhap,
                     Quyền = x.QuyenHan == 1 ? "Quản trị" : "Nhân viên"
                 }).ToList();
@@ -109,7 +113,18 @@ namespace QuanLyHosting
                 // Làm mới Binding cho các TextBox
                 txtHoVaTen.DataBindings.Clear();
                 txtHoVaTen.DataBindings.Add("Text", bs, "Họ_Tên", false, DataSourceUpdateMode.Never);
-                // Tương tự cho các ô khác nếu ní muốn...
+                txtDiaChi.DataBindings.Clear();
+                txtDiaChi.DataBindings.Add("Text", bs, "Địa_Chỉ", false, DataSourceUpdateMode.Never);
+                txtEmail.DataBindings.Clear();
+                txtEmail.DataBindings.Add("Text", bs, "Email", false, DataSourceUpdateMode.Never);
+                txtDienThoai.DataBindings.Clear();
+                txtDienThoai.DataBindings.Add("Text", bs, "SĐT", false, DataSourceUpdateMode.Never);
+                txtTenDangNhap.DataBindings.Clear();
+                txtTenDangNhap.DataBindings.Add("Text", bs, "Tài_Khoản", false, DataSourceUpdateMode.Never);
+                dateNgaySinh.DataBindings.Clear();
+                dateNgaySinh.DataBindings.Add("Value", bs, "Ngay_Sinh", false, DataSourceUpdateMode.Never);
+                cboQuyenHan.DataBindings.Clear();
+                cboQuyenHan.DataBindings.Add("Text", bs, "Quyền", false, DataSourceUpdateMode.Never);
             }
         }
         private void btnThem_Click(object sender, EventArgs e)
@@ -119,6 +134,8 @@ namespace QuanLyHosting
             txtHoVaTen.Clear();
             txtDienThoai.Clear();
             txtDiaChi.Clear();
+            txtEmail.Clear();
+            dateNgaySinh.Value = DateTime.Now; // Mặc định ngày sinh là ngày hiện tại
             txtTenDangNhap.Clear();
             txtMatKhau.Clear();
             cboQuyenHan.SelectedIndex = 0;
@@ -127,7 +144,7 @@ namespace QuanLyHosting
         private void btnXoa_Click(object sender, EventArgs e)
         {
             {
-                id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value.ToString());
+                id = Convert.ToInt32(dataGridView.CurrentRow.Cells["STT"].Value.ToString());
                 NhanVien nv = context.NhanVien.Find(id);
                 if (nv != null)
                 {
@@ -147,7 +164,7 @@ namespace QuanLyHosting
         {
             xuLyThem = false;
             BatTatChucNang(true);
-            id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value.ToString());
+            id = Convert.ToInt32(dataGridView.CurrentRow.Cells["STT"].Value.ToString());
             if (dataGridView.CurrentRow == null)
             {
                 MessageBox.Show("Bạn phải chọn 1 nhân viên dưới lưới trước nha!", "Nhắc nhở");
@@ -156,38 +173,41 @@ namespace QuanLyHosting
         }
         private void btnLuu_Click(object sender, EventArgs e)
         {
-
             if (!KiemTraDuLieu()) return;
+
             // 1. Kiểm tra trống
             if (string.IsNullOrWhiteSpace(txtHoVaTen.Text))
                 MessageBox.Show("Vui lòng nhập họ tên!", "Lỗi");
             else if (string.IsNullOrWhiteSpace(txtTenDangNhap.Text))
                 MessageBox.Show("Vui lòng nhập tên đăng nhập!", "Lỗi");
-            else if (cboQuyenHan.SelectedIndex == -1) // Kiểm tra chưa chọn ComboBox
+            else if (cboQuyenHan.SelectedIndex == -1)
                 MessageBox.Show("Vui lòng chọn quyền hạn!", "Lỗi");
             else
             {
                 try
                 {
+                    // CHỖ SỬA 1: Khai báo biến xét 3 quyền hạn dựa vào text của ComboBox
+                    int quyenLuu = 3; // Mặc định 3 là Nhân viên bán hàng
+                    if (cboQuyenHan.Text == "Quản trị") quyenLuu = 1;
+                    else if (cboQuyenHan.Text == "Kế toán") quyenLuu = 2;
+
                     if (xuLyThem)
                     {
                         if (string.IsNullOrWhiteSpace(txtMatKhau.Text))
                             MessageBox.Show("Vui lòng nhập mật khẩu!", "Lỗi");
                         else
                         {
-                            // Nếu chữ NhanVien vẫn đỏ, ní thêm namespace vào: QuanLyHosting.Data.NhanVien
                             NhanVien nv = new NhanVien();
                             nv.HoVaTen = txtHoVaTen.Text;
                             nv.DienThoai = txtDienThoai.Text;
                             nv.DiaChi = txtDiaChi.Text;
                             nv.TenDangNhap = txtTenDangNhap.Text;
                             nv.Email = txtEmail.Text;
-
-                            // Mã hóa mật khẩu (Nhớ cài Nuget BCrypt.Net-Next)
+                            nv.NgaySinh = dateNgaySinh.Value.ToString("yyyy-MM-dd");
                             nv.MatKhau = BCrypt.Net.BCrypt.HashPassword(txtMatKhau.Text);
 
-                            // Gán 1 cho dòng đầu (Admin), 0 cho dòng sau (User)
-                            nv.QuyenHan = (cboQuyenHan.SelectedIndex == 0) ? 1 : 0;
+                            // CHỖ SỬA 2: Gán quyền mới xét ở trên vào DB
+                            nv.QuyenHan = quyenLuu;
 
                             context.NhanVien.Add(nv);
                             context.SaveChanges();
@@ -203,14 +223,15 @@ namespace QuanLyHosting
                             nv.DiaChi = txtDiaChi.Text;
                             nv.TenDangNhap = txtTenDangNhap.Text;
                             nv.Email = txtEmail.Text;
-                            nv.QuyenHan = (cboQuyenHan.SelectedIndex == 0) ? 1 : 0;
+                            nv.NgaySinh = dateNgaySinh.Value.ToString("yyyy-MM-dd");
+
+                            // CHỖ SỬA 3: Gán quyền mới xét ở trên vào DB khi Sửa
+                            nv.QuyenHan = quyenLuu;
 
                             if (!string.IsNullOrEmpty(txtMatKhau.Text))
                             {
-                                // Nếu có nhập mật khẩu mới thì mới mã hóa và lưu
                                 nv.MatKhau = BCrypt.Net.BCrypt.HashPassword(txtMatKhau.Text);
                             }
-                            // Nếu không nhập mật khẩu mới, EF sẽ tự giữ nguyên mật khẩu cũ trong DB
 
                             context.NhanVien.Update(nv);
                             context.SaveChanges();
@@ -221,7 +242,6 @@ namespace QuanLyHosting
                 }
                 catch (Exception ex)
                 {
-                    // Bắt nó ói ra cái lỗi cốt lõi bên trong
                     string loiThucSu = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
                     MessageBox.Show("Lỗi: " + loiThucSu);
                 }
@@ -271,7 +291,7 @@ namespace QuanLyHosting
                 txtDiaChi.Focus();
                 return false;
             }
-            
+
             //Email
             if (!string.IsNullOrWhiteSpace(txtEmail.Text))
             {
@@ -290,17 +310,12 @@ namespace QuanLyHosting
                 txtDiaChi.Focus();
                 return false;
             }
-
-            // Email
-            if (!string.IsNullOrWhiteSpace(txtEmail.Text))
+            //Ngay sinh
+            if (dateNgaySinh.Value > DateTime.Now)
             {
-                string emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-                if (!Regex.IsMatch(txtEmail.Text, emailPattern))
-                {
-                    MessageBox.Show("Email không hợp lệ. Vui lòng nhập đúng định dạng email.", "Lỗi");
-                    txtEmail.Focus();
-                    return false;
-                }
+                MessageBox.Show("Ngày sinh không thể lớn hơn ngày hiện tại.", "Lỗi");
+                dateNgaySinh.Focus();
+                return false;
             }
             return true;
         }
@@ -397,6 +412,7 @@ namespace QuanLyHosting
                                             DienThoai = sdt,
                                             DiaChi = diaChi,
                                             TenDangNhap = tenDN,
+                                            NgaySinh = DateTime.Now.ToString("yyyy-MM-dd"), // Không có trong Excel thì để ngày hiện tại
                                             Email = "", // Không có trong Excel thì để trống
                                             MatKhau = BCrypt.Net.BCrypt.HashPassword("123"), // Mật khẩu mặc định
                                             QuyenHan = (quyenChu == "Quản trị") ? 1 : 0
@@ -432,6 +448,7 @@ namespace QuanLyHosting
                         table.Columns.Add("Điện thoại", typeof(string));
                         table.Columns.Add("Địa chỉ", typeof(string));
                         table.Columns.Add("Tên đăng nhập", typeof(string));
+                        table.Columns.Add("Ngày sinh", typeof(string));
                         table.Columns.Add("Email", typeof(string));
                         table.Columns.Add("Quyền hạn", typeof(string));
 
@@ -439,7 +456,7 @@ namespace QuanLyHosting
                         foreach (var nv in ds)
                         {
                             // Chuyển số 1/0 thành chữ cho người ta dễ đọc
-                            string quyen = nv.QuyenHan == 1 ? "Quản trị" : "Nhân viên";
+                            string quyen = nv.QuyenHan == 1 ? "Quản trị" : (nv.QuyenHan == 2 ? "Kế toán" : "Nhân viên bán hàng");
 
                             // CHỖ NÀY QUAN TRỌNG: Chỉ add đúng 6 giá trị tương ứng 6 cột trên
                             table.Rows.Add(nv.ID, nv.HoVaTen, nv.DienThoai, nv.DiaChi, nv.TenDangNhap, nv.Email, quyen);
@@ -460,6 +477,43 @@ namespace QuanLyHosting
         private void dataGridView_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
+        }
+
+        private void dateNgaySinh_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtTenDangNhap_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dataGridView_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                // Lấy cái dòng mà ní vừa click chuột vào
+                DataGridViewRow row = dataGridView.Rows[e.RowIndex];
+
+                // 1. Lưu lại ID của nhân viên đang chọn (để lát nữa bấm nút Sửa hoặc Xóa còn biết là ai)
+                id = Convert.ToInt32(row.Cells["STT"].Value);
+
+                // 2. Bắn dữ liệu từ lưới lên các ô TextBox tương ứng
+                txtHoVaTen.Text = row.Cells["HoVaTen"].Value?.ToString();
+                txtDienThoai.Text = row.Cells["DienThoai"].Value?.ToString();
+                txtEmail.Text = row.Cells["Email"].Value?.ToString();
+                dateNgaySinh.Value = DateTime.TryParse(row.Cells["NgaySinh"].Value?.ToString(), out DateTime ns) ? ns : DateTime.Now;
+                txtDiaChi.Text = row.Cells["DiaChi"].Value?.ToString();
+                txtTenDangNhap.Text = row.Cells["TenDangNhap"].Value?.ToString();
+
+                // 3. Xử lý ComboBox Quyền Hạn
+                cboQuyenHan.Text = row.Cells["QuyenHan"].Value?.ToString();
+
+                // 4. Mật khẩu thì KHÔNG lôi lên vì lý do bảo mật, cứ để trống. 
+                // (Khi nào Sửa mà có gõ pass mới thì cập nhật, không thì DB tự giữ pass cũ)
+                txtMatKhau.Text = "";
+            }
         }
     }
 }

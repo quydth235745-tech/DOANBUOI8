@@ -77,6 +77,7 @@
             txtMatKhau.Size = new Size(267, 27);
             txtMatKhau.TabIndex = 3;
             txtMatKhau.UseSystemPasswordChar = true;
+            txtMatKhau.TextChanged += txtMatKhau_TextChanged;
             txtMatKhau.KeyDown += txtMatKhau_KeyDown;
             // 
             // label2
@@ -155,6 +156,7 @@
             Name = "frmDangNhap";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "frmDangNhap";
+            Load += frmDangNhap_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();

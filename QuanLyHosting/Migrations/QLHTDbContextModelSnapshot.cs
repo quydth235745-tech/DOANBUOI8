@@ -262,6 +262,10 @@ namespace QuanLyHosting.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("NgaySinh")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("QuyenHan")
                         .HasColumnType("int");
 

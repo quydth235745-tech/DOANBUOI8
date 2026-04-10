@@ -22,8 +22,8 @@ namespace QuanLyHosting
             //Application.Run(new frmTenMien());
             //Application.Run(new frmGiaHan());
             //Application.Run(new QuanLyHosting.Reports.frmThongKeDoanhThu());
-            Application.Run(new QuanLyHosting.Reports.frmThongKeSanPham());
-            //Application.Run(new frmMain());
+            //Application.Run(new QuanLyHosting.Reports.frmThongKeSanPham());
+            Application.Run(new frmMain());
         }
     }
 }

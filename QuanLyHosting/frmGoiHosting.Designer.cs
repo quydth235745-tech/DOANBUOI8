@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             groupBox2 = new GroupBox();
             dataGridView = new DataGridView();
             btnXoay = new Button();
@@ -64,6 +65,7 @@
             TenLoai = new DataGridViewTextBoxColumn();
             TenNhaCungCap = new DataGridViewTextBoxColumn();
             TenGoi = new DataGridViewTextBoxColumn();
+            BangThong = new DataGridViewTextBoxColumn();
             DungLuong = new DataGridViewTextBoxColumn();
             DonGia = new DataGridViewTextBoxColumn();
             HinhAnh = new DataGridViewImageColumn();
@@ -91,8 +93,17 @@
             dataGridView.AllowUserToAddRows = false;
             dataGridView.AllowUserToDeleteRows = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView.BackgroundColor = Color.LightCyan;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { colIDHosting, TenLoai, TenNhaCungCap, TenGoi, DungLuong, DonGia, HinhAnh });
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { colIDHosting, TenLoai, TenNhaCungCap, TenGoi, BangThong, DungLuong, DonGia, HinhAnh });
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = SystemColors.Window;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(192, 192, 255);
+            dataGridViewCellStyle2.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dataGridView.DefaultCellStyle = dataGridViewCellStyle2;
             dataGridView.Dock = DockStyle.Fill;
             dataGridView.Location = new Point(3, 23);
             dataGridView.MultiSelect = false;
@@ -293,9 +304,9 @@
             // 
             // btnXoa
             // 
-            btnXoa.BackColor = Color.LightGray;
+            btnXoa.BackColor = Color.Red;
             btnXoa.Font = new Font("Times New Roman", 12F);
-            btnXoa.ForeColor = Color.Red;
+            btnXoa.ForeColor = Color.White;
             btnXoa.Location = new Point(336, 265);
             btnXoa.Name = "btnXoa";
             btnXoa.Size = new Size(112, 41);
@@ -306,8 +317,9 @@
             // 
             // btnSua
             // 
-            btnSua.BackColor = Color.LightGray;
+            btnSua.BackColor = Color.DimGray;
             btnSua.Font = new Font("Times New Roman", 12F);
+            btnSua.ForeColor = Color.White;
             btnSua.Location = new Point(204, 265);
             btnSua.Name = "btnSua";
             btnSua.Size = new Size(112, 41);
@@ -318,7 +330,7 @@
             // 
             // btnThem
             // 
-            btnThem.BackColor = Color.LightGray;
+            btnThem.BackColor = Color.FromArgb(255, 255, 192);
             btnThem.Font = new Font("Times New Roman", 12F);
             btnThem.Location = new Point(70, 265);
             btnThem.Name = "btnThem";
@@ -340,6 +352,7 @@
             // 
             // groupBox1
             // 
+            groupBox1.BackColor = Color.FromArgb(192, 255, 255);
             groupBox1.Controls.Add(numSoNam);
             groupBox1.Controls.Add(label8);
             groupBox1.Controls.Add(txtDungLuong);
@@ -425,7 +438,7 @@
             // 
             // btnLuu
             // 
-            btnLuu.BackColor = Color.LightGray;
+            btnLuu.BackColor = Color.Lime;
             btnLuu.Font = new Font("Times New Roman", 12F);
             btnLuu.ForeColor = Color.Blue;
             btnLuu.Location = new Point(467, 265);
@@ -439,7 +452,7 @@
             // colIDHosting
             // 
             colIDHosting.DataPropertyName = "ID";
-            colIDHosting.FillWeight = 58.23354F;
+            colIDHosting.FillWeight = 44.16996F;
             colIDHosting.HeaderText = "ID";
             colIDHosting.MinimumWidth = 6;
             colIDHosting.Name = "colIDHosting";
@@ -449,7 +462,7 @@
             // 
             TenLoai.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             TenLoai.DataPropertyName = "TenLoai";
-            TenLoai.FillWeight = 95.83384F;
+            TenLoai.FillWeight = 97.589325F;
             TenLoai.HeaderText = "Phân loại";
             TenLoai.MinimumWidth = 6;
             TenLoai.Name = "TenLoai";
@@ -457,9 +470,9 @@
             // TenNhaCungCap
             // 
             TenNhaCungCap.DataPropertyName = "TenNhaCungCap";
-            dataGridViewCellStyle2.BackColor = Color.White;
-            TenNhaCungCap.DefaultCellStyle = dataGridViewCellStyle2;
-            TenNhaCungCap.FillWeight = 125.947128F;
+            dataGridViewCellStyle1.BackColor = Color.White;
+            TenNhaCungCap.DefaultCellStyle = dataGridViewCellStyle1;
+            TenNhaCungCap.FillWeight = 128.254227F;
             TenNhaCungCap.HeaderText = "Nhà cung cấp";
             TenNhaCungCap.MinimumWidth = 6;
             TenNhaCungCap.Name = "TenNhaCungCap";
@@ -467,15 +480,23 @@
             // TenGoi
             // 
             TenGoi.DataPropertyName = "TenGoi";
-            TenGoi.FillWeight = 125.947128F;
+            TenGoi.FillWeight = 128.254227F;
             TenGoi.HeaderText = "Tên Gói";
             TenGoi.MinimumWidth = 6;
             TenGoi.Name = "TenGoi";
             // 
+            // BangThong
+            // 
+            BangThong.DataPropertyName = "BangThong";
+            BangThong.FillWeight = 101.831795F;
+            BangThong.HeaderText = "Băng Thông";
+            BangThong.MinimumWidth = 6;
+            BangThong.Name = "BangThong";
+            // 
             // DungLuong
             // 
             DungLuong.DataPropertyName = "DungLuong";
-            DungLuong.FillWeight = 106.672188F;
+            DungLuong.FillWeight = 108.626205F;
             DungLuong.HeaderText = "Dung Lượng";
             DungLuong.MinimumWidth = 6;
             DungLuong.Name = "DungLuong";
@@ -483,7 +504,7 @@
             // DonGia
             // 
             DonGia.DataPropertyName = "DonGia";
-            DonGia.FillWeight = 106.672188F;
+            DonGia.FillWeight = 108.626205F;
             DonGia.HeaderText = "Đơn Giá";
             DonGia.MinimumWidth = 6;
             DonGia.Name = "DonGia";
@@ -491,7 +512,7 @@
             // HinhAnh
             // 
             HinhAnh.DataPropertyName = "HinhAnh";
-            HinhAnh.FillWeight = 106.672188F;
+            HinhAnh.FillWeight = 108.626205F;
             HinhAnh.HeaderText = "Hình Ảnh";
             HinhAnh.MinimumWidth = 6;
             HinhAnh.Name = "HinhAnh";
@@ -502,6 +523,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(192, 255, 255);
             ClientSize = new Size(1924, 930);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
@@ -557,6 +579,7 @@
         private DataGridViewTextBoxColumn TenLoai;
         private DataGridViewTextBoxColumn TenNhaCungCap;
         private DataGridViewTextBoxColumn TenGoi;
+        private DataGridViewTextBoxColumn BangThong;
         private DataGridViewTextBoxColumn DungLuong;
         private DataGridViewTextBoxColumn DonGia;
         private DataGridViewImageColumn HinhAnh;

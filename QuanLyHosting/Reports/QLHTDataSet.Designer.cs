@@ -701,15 +701,19 @@ namespace QuanLyHosting.Reports {
         [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
         public partial class DanhSachHoaDon_ChiTietDataTable : global::System.Data.TypedTableBase<DanhSachHoaDon_ChiTietRow> {
             
-            private global::System.Data.DataColumn columnDataColumn1;
+            private global::System.Data.DataColumn columnID;
             
-            private global::System.Data.DataColumn columnDataColumn2;
+            private global::System.Data.DataColumn columnHoaDonID;
             
-            private global::System.Data.DataColumn columnDataColumn3;
+            private global::System.Data.DataColumn columnTenDichVu;
             
-            private global::System.Data.DataColumn columnDataColumn4;
+            private global::System.Data.DataColumn columnSoLuong;
             
-            private global::System.Data.DataColumn columnDataColumn5;
+            private global::System.Data.DataColumn columnSoNam;
+            
+            private global::System.Data.DataColumn columnDonGia;
+            
+            private global::System.Data.DataColumn columnThanhTien;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
@@ -748,41 +752,57 @@ namespace QuanLyHosting.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public global::System.Data.DataColumn DataColumn1Column {
+            public global::System.Data.DataColumn IDColumn {
                 get {
-                    return this.columnDataColumn1;
+                    return this.columnID;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public global::System.Data.DataColumn DataColumn2Column {
+            public global::System.Data.DataColumn HoaDonIDColumn {
                 get {
-                    return this.columnDataColumn2;
+                    return this.columnHoaDonID;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public global::System.Data.DataColumn DataColumn3Column {
+            public global::System.Data.DataColumn TenDichVuColumn {
                 get {
-                    return this.columnDataColumn3;
+                    return this.columnTenDichVu;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public global::System.Data.DataColumn DataColumn4Column {
+            public global::System.Data.DataColumn SoLuongColumn {
                 get {
-                    return this.columnDataColumn4;
+                    return this.columnSoLuong;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public global::System.Data.DataColumn DataColumn5Column {
+            public global::System.Data.DataColumn SoNamColumn {
                 get {
-                    return this.columnDataColumn5;
+                    return this.columnSoNam;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public global::System.Data.DataColumn DonGiaColumn {
+                get {
+                    return this.columnDonGia;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public global::System.Data.DataColumn ThanhTienColumn {
+                get {
+                    return this.columnThanhTien;
                 }
             }
             
@@ -823,14 +843,16 @@ namespace QuanLyHosting.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public DanhSachHoaDon_ChiTietRow AddDanhSachHoaDon_ChiTietRow(string DataColumn1, string DataColumn2, string DataColumn3, string DataColumn4, string DataColumn5) {
+            public DanhSachHoaDon_ChiTietRow AddDanhSachHoaDon_ChiTietRow(int ID, int HoaDonID, string TenDichVu, int SoLuong, int SoNam, string DonGia, string ThanhTien) {
                 DanhSachHoaDon_ChiTietRow rowDanhSachHoaDon_ChiTietRow = ((DanhSachHoaDon_ChiTietRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
-                        DataColumn1,
-                        DataColumn2,
-                        DataColumn3,
-                        DataColumn4,
-                        DataColumn5};
+                        ID,
+                        HoaDonID,
+                        TenDichVu,
+                        SoLuong,
+                        SoNam,
+                        DonGia,
+                        ThanhTien};
                 rowDanhSachHoaDon_ChiTietRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowDanhSachHoaDon_ChiTietRow);
                 return rowDanhSachHoaDon_ChiTietRow;
@@ -853,26 +875,35 @@ namespace QuanLyHosting.Reports {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
             internal void InitVars() {
-                this.columnDataColumn1 = base.Columns["DataColumn1"];
-                this.columnDataColumn2 = base.Columns["DataColumn2"];
-                this.columnDataColumn3 = base.Columns["DataColumn3"];
-                this.columnDataColumn4 = base.Columns["DataColumn4"];
-                this.columnDataColumn5 = base.Columns["DataColumn5"];
+                this.columnID = base.Columns["ID"];
+                this.columnHoaDonID = base.Columns["HoaDonID"];
+                this.columnTenDichVu = base.Columns["TenDichVu"];
+                this.columnSoLuong = base.Columns["SoLuong"];
+                this.columnSoNam = base.Columns["SoNam"];
+                this.columnDonGia = base.Columns["DonGia"];
+                this.columnThanhTien = base.Columns["ThanhTien"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
             private void InitClass() {
-                this.columnDataColumn1 = new global::System.Data.DataColumn("DataColumn1", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnDataColumn1);
-                this.columnDataColumn2 = new global::System.Data.DataColumn("DataColumn2", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnDataColumn2);
-                this.columnDataColumn3 = new global::System.Data.DataColumn("DataColumn3", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnDataColumn3);
-                this.columnDataColumn4 = new global::System.Data.DataColumn("DataColumn4", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnDataColumn4);
-                this.columnDataColumn5 = new global::System.Data.DataColumn("DataColumn5", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnDataColumn5);
+                this.columnID = new global::System.Data.DataColumn("ID", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnID);
+                this.columnHoaDonID = new global::System.Data.DataColumn("HoaDonID", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnHoaDonID);
+                this.columnTenDichVu = new global::System.Data.DataColumn("TenDichVu", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTenDichVu);
+                this.columnSoLuong = new global::System.Data.DataColumn("SoLuong", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnSoLuong);
+                this.columnSoNam = new global::System.Data.DataColumn("SoNam", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnSoNam);
+                this.columnDonGia = new global::System.Data.DataColumn("DonGia", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDonGia);
+                this.columnThanhTien = new global::System.Data.DataColumn("ThanhTien", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnThanhTien);
+                this.Constraints.Add(new global::System.Data.UniqueConstraint("DanhSachHoaDon_ChiTietKey1", new global::System.Data.DataColumn[] {
+                                this.columnID}, false));
+                this.columnID.Unique = true;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1587,142 +1618,198 @@ namespace QuanLyHosting.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public string DataColumn1 {
+            public int ID {
                 get {
                     try {
-                        return ((string)(this[this.tableDanhSachHoaDon_ChiTiet.DataColumn1Column]));
+                        return ((int)(this[this.tableDanhSachHoaDon_ChiTiet.IDColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'DataColumn1\' in table \'DanhSachHoaDon_ChiTiet\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'ID\' in table \'DanhSachHoaDon_ChiTiet\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDanhSachHoaDon_ChiTiet.DataColumn1Column] = value;
+                    this[this.tableDanhSachHoaDon_ChiTiet.IDColumn] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public string DataColumn2 {
+            public int HoaDonID {
                 get {
                     try {
-                        return ((string)(this[this.tableDanhSachHoaDon_ChiTiet.DataColumn2Column]));
+                        return ((int)(this[this.tableDanhSachHoaDon_ChiTiet.HoaDonIDColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'DataColumn2\' in table \'DanhSachHoaDon_ChiTiet\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'HoaDonID\' in table \'DanhSachHoaDon_ChiTiet\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDanhSachHoaDon_ChiTiet.DataColumn2Column] = value;
+                    this[this.tableDanhSachHoaDon_ChiTiet.HoaDonIDColumn] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public string DataColumn3 {
+            public string TenDichVu {
                 get {
                     try {
-                        return ((string)(this[this.tableDanhSachHoaDon_ChiTiet.DataColumn3Column]));
+                        return ((string)(this[this.tableDanhSachHoaDon_ChiTiet.TenDichVuColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'DataColumn3\' in table \'DanhSachHoaDon_ChiTiet\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'TenDichVu\' in table \'DanhSachHoaDon_ChiTiet\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDanhSachHoaDon_ChiTiet.DataColumn3Column] = value;
+                    this[this.tableDanhSachHoaDon_ChiTiet.TenDichVuColumn] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public string DataColumn4 {
+            public int SoLuong {
                 get {
                     try {
-                        return ((string)(this[this.tableDanhSachHoaDon_ChiTiet.DataColumn4Column]));
+                        return ((int)(this[this.tableDanhSachHoaDon_ChiTiet.SoLuongColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'DataColumn4\' in table \'DanhSachHoaDon_ChiTiet\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'SoLuong\' in table \'DanhSachHoaDon_ChiTiet\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDanhSachHoaDon_ChiTiet.DataColumn4Column] = value;
+                    this[this.tableDanhSachHoaDon_ChiTiet.SoLuongColumn] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public string DataColumn5 {
+            public int SoNam {
                 get {
                     try {
-                        return ((string)(this[this.tableDanhSachHoaDon_ChiTiet.DataColumn5Column]));
+                        return ((int)(this[this.tableDanhSachHoaDon_ChiTiet.SoNamColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'DataColumn5\' in table \'DanhSachHoaDon_ChiTiet\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'SoNam\' in table \'DanhSachHoaDon_ChiTiet\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDanhSachHoaDon_ChiTiet.DataColumn5Column] = value;
+                    this[this.tableDanhSachHoaDon_ChiTiet.SoNamColumn] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public bool IsDataColumn1Null() {
-                return this.IsNull(this.tableDanhSachHoaDon_ChiTiet.DataColumn1Column);
+            public string DonGia {
+                get {
+                    try {
+                        return ((string)(this[this.tableDanhSachHoaDon_ChiTiet.DonGiaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DonGia\' in table \'DanhSachHoaDon_ChiTiet\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableDanhSachHoaDon_ChiTiet.DonGiaColumn] = value;
+                }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public void SetDataColumn1Null() {
-                this[this.tableDanhSachHoaDon_ChiTiet.DataColumn1Column] = global::System.Convert.DBNull;
+            public string ThanhTien {
+                get {
+                    try {
+                        return ((string)(this[this.tableDanhSachHoaDon_ChiTiet.ThanhTienColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ThanhTien\' in table \'DanhSachHoaDon_ChiTiet\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableDanhSachHoaDon_ChiTiet.ThanhTienColumn] = value;
+                }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public bool IsDataColumn2Null() {
-                return this.IsNull(this.tableDanhSachHoaDon_ChiTiet.DataColumn2Column);
+            public bool IsIDNull() {
+                return this.IsNull(this.tableDanhSachHoaDon_ChiTiet.IDColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public void SetDataColumn2Null() {
-                this[this.tableDanhSachHoaDon_ChiTiet.DataColumn2Column] = global::System.Convert.DBNull;
+            public void SetIDNull() {
+                this[this.tableDanhSachHoaDon_ChiTiet.IDColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public bool IsDataColumn3Null() {
-                return this.IsNull(this.tableDanhSachHoaDon_ChiTiet.DataColumn3Column);
+            public bool IsHoaDonIDNull() {
+                return this.IsNull(this.tableDanhSachHoaDon_ChiTiet.HoaDonIDColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public void SetDataColumn3Null() {
-                this[this.tableDanhSachHoaDon_ChiTiet.DataColumn3Column] = global::System.Convert.DBNull;
+            public void SetHoaDonIDNull() {
+                this[this.tableDanhSachHoaDon_ChiTiet.HoaDonIDColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public bool IsDataColumn4Null() {
-                return this.IsNull(this.tableDanhSachHoaDon_ChiTiet.DataColumn4Column);
+            public bool IsTenDichVuNull() {
+                return this.IsNull(this.tableDanhSachHoaDon_ChiTiet.TenDichVuColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public void SetDataColumn4Null() {
-                this[this.tableDanhSachHoaDon_ChiTiet.DataColumn4Column] = global::System.Convert.DBNull;
+            public void SetTenDichVuNull() {
+                this[this.tableDanhSachHoaDon_ChiTiet.TenDichVuColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public bool IsDataColumn5Null() {
-                return this.IsNull(this.tableDanhSachHoaDon_ChiTiet.DataColumn5Column);
+            public bool IsSoLuongNull() {
+                return this.IsNull(this.tableDanhSachHoaDon_ChiTiet.SoLuongColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public void SetDataColumn5Null() {
-                this[this.tableDanhSachHoaDon_ChiTiet.DataColumn5Column] = global::System.Convert.DBNull;
+            public void SetSoLuongNull() {
+                this[this.tableDanhSachHoaDon_ChiTiet.SoLuongColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public bool IsSoNamNull() {
+                return this.IsNull(this.tableDanhSachHoaDon_ChiTiet.SoNamColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public void SetSoNamNull() {
+                this[this.tableDanhSachHoaDon_ChiTiet.SoNamColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public bool IsDonGiaNull() {
+                return this.IsNull(this.tableDanhSachHoaDon_ChiTiet.DonGiaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public void SetDonGiaNull() {
+                this[this.tableDanhSachHoaDon_ChiTiet.DonGiaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public bool IsThanhTienNull() {
+                return this.IsNull(this.tableDanhSachHoaDon_ChiTiet.ThanhTienColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public void SetThanhTienNull() {
+                this[this.tableDanhSachHoaDon_ChiTiet.ThanhTienColumn] = global::System.Convert.DBNull;
             }
         }
         

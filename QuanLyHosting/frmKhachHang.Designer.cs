@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             groupBox1 = new GroupBox();
             dataGridView = new DataGridView();
             colID = new DataGridViewTextBoxColumn();
@@ -73,8 +74,17 @@
             dataGridView.AllowUserToAddRows = false;
             dataGridView.AllowUserToDeleteRows = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView.BackgroundColor = Color.LightCyan;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView.Columns.AddRange(new DataGridViewColumn[] { colID, HovaTen, DienThoai, Email });
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = SystemColors.Window;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle1.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(192, 192, 255);
+            dataGridViewCellStyle1.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
+            dataGridView.DefaultCellStyle = dataGridViewCellStyle1;
             dataGridView.Dock = DockStyle.Fill;
             dataGridView.Location = new Point(3, 23);
             dataGridView.MultiSelect = false;
@@ -202,8 +212,9 @@
             // 
             // btnLuu
             // 
-            btnLuu.BackColor = Color.FromArgb(224, 224, 224);
+            btnLuu.BackColor = Color.Lime;
             btnLuu.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
+            btnLuu.ForeColor = Color.Blue;
             btnLuu.Location = new Point(1255, 45);
             btnLuu.Name = "btnLuu";
             btnLuu.Size = new Size(111, 44);
@@ -214,8 +225,9 @@
             // 
             // btnSua
             // 
-            btnSua.BackColor = Color.FromArgb(224, 224, 224);
+            btnSua.BackColor = Color.DimGray;
             btnSua.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
+            btnSua.ForeColor = Color.White;
             btnSua.Location = new Point(1109, 129);
             btnSua.Name = "btnSua";
             btnSua.Size = new Size(111, 44);
@@ -226,8 +238,9 @@
             // 
             // btnXoa
             // 
-            btnXoa.BackColor = Color.FromArgb(224, 224, 224);
+            btnXoa.BackColor = Color.Red;
             btnXoa.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
+            btnXoa.ForeColor = Color.White;
             btnXoa.Location = new Point(1109, 210);
             btnXoa.Name = "btnXoa";
             btnXoa.Size = new Size(111, 44);
@@ -246,7 +259,7 @@
             // 
             // btnThem
             // 
-            btnThem.BackColor = Color.FromArgb(224, 224, 224);
+            btnThem.BackColor = Color.FromArgb(255, 255, 192);
             btnThem.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
             btnThem.Location = new Point(1109, 42);
             btnThem.Name = "btnThem";
@@ -336,6 +349,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(192, 255, 255);
             ClientSize = new Size(1516, 1055);
             Controls.Add(groupBox1);
             Controls.Add(groupBox3);

@@ -37,15 +37,24 @@ namespace QuanLyHosting
 
         private void checkMK_CheckedChanged(object sender, EventArgs e)
         {
-            // Nếu người dùng đánh dấu tích vào ô Xem Mật Khẩu
             if (checkMK.Checked)
             {
-                txtMatKhau.UseSystemPasswordChar = false; // Hiện chữ ra bình thường
+                txtMatKhau.UseSystemPasswordChar = false; 
             }
             else
             {
-                txtMatKhau.UseSystemPasswordChar = true;  // Giấu thành các dấu chấm đen
+                txtMatKhau.UseSystemPasswordChar = true;  
             }
+        }
+
+        private void frmDangNhap_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtMatKhau_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

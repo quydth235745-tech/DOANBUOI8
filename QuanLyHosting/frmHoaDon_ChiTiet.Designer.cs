@@ -59,7 +59,7 @@
             label5 = new Label();
             dataGridView = new DataGridView();
             STT = new DataGridViewTextBoxColumn();
-            TenGoi = new DataGridViewTextBoxColumn();
+            TenGoiHosting = new DataGridViewTextBoxColumn();
             TenMien = new DataGridViewTextBoxColumn();
             SoNam = new DataGridViewTextBoxColumn();
             DonGia = new DataGridViewTextBoxColumn();
@@ -390,16 +390,18 @@
             dataGridView.AllowUserToDeleteRows = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { STT, TenGoi, TenMien, SoNam, DonGia, SoLuong, ThanhTien });
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { STT, TenGoiHosting, TenMien, SoNam, DonGia, SoLuong, ThanhTien });
             dataGridView.Dock = DockStyle.Top;
             dataGridView.Location = new Point(0, 373);
             dataGridView.MultiSelect = false;
             dataGridView.Name = "dataGridView";
+            dataGridView.ReadOnly = true;
             dataGridView.RowHeadersVisible = false;
             dataGridView.RowHeadersWidth = 51;
             dataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView.Size = new Size(1924, 466);
             dataGridView.TabIndex = 25;
+            dataGridView.CellContentClick += dataGridView_CellContentClick;
             // 
             // STT
             // 
@@ -408,14 +410,16 @@
             STT.HeaderText = "ID";
             STT.MinimumWidth = 6;
             STT.Name = "STT";
+            STT.ReadOnly = true;
             // 
-            // TenGoi
+            // TenGoiHosting
             // 
-            TenGoi.DataPropertyName = "TenGoi";
-            TenGoi.FillWeight = 110.4278F;
-            TenGoi.HeaderText = "Tên Gói Hosting";
-            TenGoi.MinimumWidth = 6;
-            TenGoi.Name = "TenGoi";
+            TenGoiHosting.DataPropertyName = "TenGoiHosting";
+            TenGoiHosting.FillWeight = 110.4278F;
+            TenGoiHosting.HeaderText = "Tên Gói Hosting";
+            TenGoiHosting.MinimumWidth = 6;
+            TenGoiHosting.Name = "TenGoiHosting";
+            TenGoiHosting.ReadOnly = true;
             // 
             // TenMien
             // 
@@ -424,6 +428,7 @@
             TenMien.HeaderText = "Tên Miền";
             TenMien.MinimumWidth = 6;
             TenMien.Name = "TenMien";
+            TenMien.ReadOnly = true;
             // 
             // SoNam
             // 
@@ -432,6 +437,7 @@
             SoNam.HeaderText = "Số năm";
             SoNam.MinimumWidth = 6;
             SoNam.Name = "SoNam";
+            SoNam.ReadOnly = true;
             // 
             // DonGia
             // 
@@ -440,6 +446,7 @@
             DonGia.HeaderText = "Đơn giá";
             DonGia.MinimumWidth = 6;
             DonGia.Name = "DonGia";
+            DonGia.ReadOnly = true;
             // 
             // SoLuong
             // 
@@ -448,6 +455,7 @@
             SoLuong.HeaderText = "Số lượng";
             SoLuong.MinimumWidth = 6;
             SoLuong.Name = "SoLuong";
+            SoLuong.ReadOnly = true;
             // 
             // ThanhTien
             // 
@@ -456,6 +464,7 @@
             ThanhTien.HeaderText = "Thành tiền";
             ThanhTien.MinimumWidth = 6;
             ThanhTien.Name = "ThanhTien";
+            ThanhTien.ReadOnly = true;
             // 
             // frmHoaDon_ChiTiet
             // 
@@ -521,7 +530,7 @@
         private NumericUpDown numSoNamGHT;
         private Label label10;
         private DataGridViewTextBoxColumn STT;
-        private DataGridViewTextBoxColumn TenGoi;
+        private DataGridViewTextBoxColumn TenGoiHosting;
         private DataGridViewTextBoxColumn TenMien;
         private DataGridViewTextBoxColumn SoNam;
         private DataGridViewTextBoxColumn DonGia;

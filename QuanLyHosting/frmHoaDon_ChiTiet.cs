@@ -20,11 +20,19 @@ namespace QuanLyHosting
         QLHTDbContext context = new QLHTDbContext(); // Khởi tạo biến ngữ cảnh CSDL
         int id; // Lấy mã hóa đơn (dùng cho Sửa và Xóa)
         BindingList<DanhSachHoaDon_ChiTiet> hoaDonChiTiet = new BindingList<DanhSachHoaDon_ChiTiet>();
-
-        public frmHoaDon_ChiTiet(int id)
+        public frmHoaDon_ChiTiet()
         {
-
+            InitializeComponent(); // Bắt buộc phải có để vẽ form
+            this.id = 0;
         }
+
+        // 2. HÀM DÙNG CHO LÚC BẤM "XEM CHI TIẾT / SỬA" (Có truyền ID qua)
+        public frmHoaDon_ChiTiet(int idHoaDon)
+        {
+            InitializeComponent(); // 👉 CÁI DÒNG ĂN TIỀN LÀ ĐÂY NÈ
+            this.id = idHoaDon;
+        }
+
         public void LayNhanVienVaoComboBox()
         {
             cboNhanVien.DataSource = context.NhanVien.ToList();
@@ -127,9 +135,13 @@ namespace QuanLyHosting
                     hoaDonChiTiet.Add(new DanhSachHoaDon_ChiTiet
                     {
                         ID = r.ID,
-                        GoiHostingID = (int)r.GoiHostingID, // Ép kiểu Nullable
-                        TenMienID = (int)r.TenMienID,       // Ép kiểu Nullable
+
+                        GoiHostingID = r.GoiHostingID,
+                        TenMienID = r.TenMienID,
+
                         TenGoiHosting = tenHienThi,
+
+                        // Trả lại nguyên thủy cho em nó, bỏ ?? 0 đi là hết đỏ:
                         SoLuong = r.SoLuong,
                         SoNam = r.SoNam,
                         DonGia = r.DonGia
@@ -147,6 +159,7 @@ namespace QuanLyHosting
                 MessageBox.Show("Ní phải chọn ít nhất 1 Gói Hosting hoặc 1 Tên Miền để thêm vào hóa đơn chứ!", "Nhắc nhở nhẹ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return; // Đá văng ra, không chạy code bên dưới nữa
             }
+
             // 1. Thêm Hosting vào giỏ (nếu có chọn)
             if (cboGoiHosting.SelectedIndex != -1)
             {
@@ -159,10 +172,11 @@ namespace QuanLyHosting
                 }
                 hoaDonChiTiet.Add(new DanhSachHoaDon_ChiTiet
                 {
+                    ID = hoaDonChiTiet.Count + 1, // 👉 ĐÃ BỔ SUNG DÒNG NÀY ĐỂ NHẢY SỐ 1, 2, 3...
                     GoiHostingID = (int)cboGoiHosting.SelectedValue,
                     TenGoiHosting = "Hosting: " + cboGoiHosting.Text,
                     SoLuong = (int)numSoLuong.Value,
-                    SoNam = (int)numSoNamGHT.Value, // Hosting tính số lượng, không tính số năm
+                    SoNam = (int)numSoNamGHT.Value,
                     DonGia = numDonGia.Value
                 });
             }
@@ -174,12 +188,13 @@ namespace QuanLyHosting
 
                 hoaDonChiTiet.Add(new DanhSachHoaDon_ChiTiet
                 {
+                    ID = hoaDonChiTiet.Count + 1, // 👉 BỔ SUNG DÒNG NÀY LUÔN
                     TenMienID = (int)cboTenMien.SelectedValue,
                     TenGoiHosting = "", // Cột Hosting để trống
                     TenMien = "TenMien: " + cboTenMien.Text, // Vô đúng cột Tên miền
                     SoLuong = 0,
                     SoNam = (int)numSoNam.Value,
-                    DonGia = numDonGiaTM.Value // Chỗ này ní nhớ chỉnh lại để lấy giá từ TextBox nha
+                    DonGia = numDonGiaTM.Value // Ní nhớ check lại tên biến numDonGiaTM của Tên miền nha
                 });
             }
 
@@ -193,7 +208,7 @@ namespace QuanLyHosting
             dataGridView.ResetBindings();
             BatTatChucNang();
         }
-        
+
         private void btnXoa_Click(object sender, EventArgs e)
         {
             if (dataGridView.CurrentRow != null)
@@ -260,7 +275,7 @@ namespace QuanLyHosting
                 hd.KhachHangID = (int)cboKhachHang.SelectedValue;
                 hd.TongTien = (decimal)(double)hoaDonChiTiet.Sum(x => x.ThanhTien); // Cộng tổng tiền giỏ hàng
 
-                
+
                 db.SaveChanges(); // Lưu cái bảng Cha để nó tự đẻ ra ID (Nếu là thêm mới)
 
                 // Duyệt qua từng món trong Giỏ hàng (Grid) để lưu xuống DB
@@ -375,6 +390,11 @@ namespace QuanLyHosting
                     }
                 }
             }
+        }
+
+        private void dataGridView_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+           
         }
     }
 }

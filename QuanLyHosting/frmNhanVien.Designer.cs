@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             btnThem = new Button();
             btnXoa = new Button();
             btnSua = new Button();
@@ -35,6 +38,8 @@
             btnHuyBo = new Button();
             btnThoat = new Button();
             groupBox3 = new GroupBox();
+            dateNgaySinh = new DateTimePicker();
+            label2 = new Label();
             label1 = new Label();
             txtEmail = new TextBox();
             btnTimKiem = new Button();
@@ -54,9 +59,10 @@
             label5 = new Label();
             groupBox1 = new GroupBox();
             dataGridView = new DataGridView();
-            ID = new DataGridViewTextBoxColumn();
+            STT = new DataGridViewTextBoxColumn();
             HovaTen = new DataGridViewTextBoxColumn();
             Email = new DataGridViewTextBoxColumn();
+            NgaySinh = new DataGridViewTextBoxColumn();
             DienThoai = new DataGridViewTextBoxColumn();
             DiaChi = new DataGridViewTextBoxColumn();
             TenDangNhap = new DataGridViewTextBoxColumn();
@@ -68,7 +74,7 @@
             // 
             // btnThem
             // 
-            btnThem.BackColor = Color.FromArgb(224, 224, 224);
+            btnThem.BackColor = Color.FromArgb(255, 255, 192);
             btnThem.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
             btnThem.Location = new Point(1109, 42);
             btnThem.Name = "btnThem";
@@ -80,8 +86,9 @@
             // 
             // btnXoa
             // 
-            btnXoa.BackColor = Color.FromArgb(224, 224, 224);
+            btnXoa.BackColor = Color.Red;
             btnXoa.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
+            btnXoa.ForeColor = Color.White;
             btnXoa.Location = new Point(1109, 210);
             btnXoa.Name = "btnXoa";
             btnXoa.Size = new Size(111, 44);
@@ -92,8 +99,9 @@
             // 
             // btnSua
             // 
-            btnSua.BackColor = Color.FromArgb(224, 224, 224);
+            btnSua.BackColor = Color.DimGray;
             btnSua.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
+            btnSua.ForeColor = Color.White;
             btnSua.Location = new Point(1109, 129);
             btnSua.Name = "btnSua";
             btnSua.Size = new Size(111, 44);
@@ -104,8 +112,9 @@
             // 
             // btnLuu
             // 
-            btnLuu.BackColor = Color.FromArgb(224, 224, 224);
-            btnLuu.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
+            btnLuu.BackColor = Color.Lime;
+            btnLuu.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnLuu.ForeColor = Color.Blue;
             btnLuu.Location = new Point(1255, 45);
             btnLuu.Name = "btnLuu";
             btnLuu.Size = new Size(111, 44);
@@ -140,6 +149,9 @@
             // 
             // groupBox3
             // 
+            groupBox3.BackColor = Color.FromArgb(192, 255, 255);
+            groupBox3.Controls.Add(dateNgaySinh);
+            groupBox3.Controls.Add(label2);
             groupBox3.Controls.Add(label1);
             groupBox3.Controls.Add(txtEmail);
             groupBox3.Controls.Add(btnTimKiem);
@@ -166,10 +178,30 @@
             groupBox3.Dock = DockStyle.Top;
             groupBox3.Location = new Point(0, 0);
             groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(1516, 289);
+            groupBox3.Size = new Size(1516, 283);
             groupBox3.TabIndex = 12;
             groupBox3.TabStop = false;
             groupBox3.Text = "Thông tin nhân viên";
+            // 
+            // dateNgaySinh
+            // 
+            dateNgaySinh.CustomFormat = "dd/MM/yyyy";
+            dateNgaySinh.Format = DateTimePickerFormat.Custom;
+            dateNgaySinh.Location = new Point(235, 177);
+            dateNgaySinh.Name = "dateNgaySinh";
+            dateNgaySinh.Size = new Size(250, 27);
+            dateNgaySinh.TabIndex = 29;
+            dateNgaySinh.ValueChanged += dateNgaySinh_ValueChanged;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.Location = new Point(27, 182);
+            label2.Name = "label2";
+            label2.Size = new Size(102, 23);
+            label2.TabIndex = 28;
+            label2.Text = "Ngày Sinh :";
             // 
             // label1
             // 
@@ -240,6 +272,7 @@
             txtTenDangNhap.Name = "txtTenDangNhap";
             txtTenDangNhap.Size = new Size(307, 30);
             txtTenDangNhap.TabIndex = 21;
+            txtTenDangNhap.TextChanged += txtTenDangNhap_TextChanged;
             // 
             // cboQuyenHan
             // 
@@ -288,7 +321,7 @@
             label8.AutoSize = true;
             label8.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
             label8.ForeColor = Color.Black;
-            label8.Location = new Point(27, 175);
+            label8.Location = new Point(27, 129);
             label8.Name = "label8";
             label8.Size = new Size(80, 23);
             label8.TabIndex = 16;
@@ -297,7 +330,7 @@
             // txtDiaChi
             // 
             txtDiaChi.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
-            txtDiaChi.Location = new Point(235, 168);
+            txtDiaChi.Location = new Point(235, 122);
             txtDiaChi.Name = "txtDiaChi";
             txtDiaChi.Size = new Size(294, 30);
             txtDiaChi.TabIndex = 15;
@@ -305,7 +338,7 @@
             // txtDienThoai
             // 
             txtDienThoai.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
-            txtDienThoai.Location = new Point(235, 111);
+            txtDienThoai.Location = new Point(235, 73);
             txtDienThoai.Name = "txtDienThoai";
             txtDienThoai.Size = new Size(294, 30);
             txtDienThoai.TabIndex = 14;
@@ -313,7 +346,7 @@
             // txtHoVaTen
             // 
             txtHoVaTen.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
-            txtHoVaTen.Location = new Point(235, 56);
+            txtHoVaTen.Location = new Point(235, 26);
             txtHoVaTen.Name = "txtHoVaTen";
             txtHoVaTen.Size = new Size(294, 30);
             txtHoVaTen.TabIndex = 13;
@@ -323,7 +356,7 @@
             label7.AutoSize = true;
             label7.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
             label7.ForeColor = Color.Black;
-            label7.Location = new Point(27, 118);
+            label7.Location = new Point(27, 80);
             label7.Name = "label7";
             label7.Size = new Size(130, 23);
             label7.TabIndex = 11;
@@ -334,7 +367,7 @@
             label5.AutoSize = true;
             label5.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
             label5.ForeColor = Color.Black;
-            label5.Location = new Point(27, 63);
+            label5.Location = new Point(27, 33);
             label5.Name = "label5";
             label5.Size = new Size(109, 23);
             label5.TabIndex = 10;
@@ -344,9 +377,9 @@
             // 
             groupBox1.Controls.Add(dataGridView);
             groupBox1.Dock = DockStyle.Fill;
-            groupBox1.Location = new Point(0, 289);
+            groupBox1.Location = new Point(0, 283);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(1516, 766);
+            groupBox1.Size = new Size(1516, 772);
             groupBox1.TabIndex = 13;
             groupBox1.TabStop = false;
             groupBox1.Text = "Danh sách nhân viên";
@@ -355,9 +388,29 @@
             // 
             dataGridView.AllowUserToAddRows = false;
             dataGridView.AllowUserToDeleteRows = false;
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(192, 192, 255);
+            dataGridViewCellStyle1.SelectionForeColor = Color.Black;
+            dataGridView.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView.BackgroundColor = Color.LightGray;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = SystemColors.Control;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(192, 192, 255);
+            dataGridViewCellStyle2.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dataGridView.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, HovaTen, Email, DienThoai, DiaChi, TenDangNhap, QuyenHan });
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { STT, HovaTen, Email, NgaySinh, DienThoai, DiaChi, TenDangNhap, QuyenHan });
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.Window;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(192, 192, 255);
+            dataGridViewCellStyle3.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dataGridView.DefaultCellStyle = dataGridViewCellStyle3;
             dataGridView.Dock = DockStyle.Fill;
             dataGridView.Location = new Point(3, 23);
             dataGridView.MultiSelect = false;
@@ -366,23 +419,24 @@
             dataGridView.RowHeadersVisible = false;
             dataGridView.RowHeadersWidth = 51;
             dataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView.Size = new Size(1510, 740);
+            dataGridView.Size = new Size(1510, 746);
             dataGridView.TabIndex = 0;
+            dataGridView.CellClick += dataGridView_CellClick;
             dataGridView.CellContentClick += dataGridView_CellContentClick;
             // 
-            // ID
+            // STT
             // 
-            ID.DataPropertyName = "ID";
-            ID.FillWeight = 52.2891655F;
-            ID.HeaderText = "ID";
-            ID.MinimumWidth = 6;
-            ID.Name = "ID";
-            ID.ReadOnly = true;
+            STT.DataPropertyName = "ID";
+            STT.FillWeight = 48.1060181F;
+            STT.HeaderText = "ID";
+            STT.MinimumWidth = 6;
+            STT.Name = "STT";
+            STT.ReadOnly = true;
             // 
             // HovaTen
             // 
             HovaTen.DataPropertyName = "HovaTen";
-            HovaTen.FillWeight = 119.916489F;
+            HovaTen.FillWeight = 127.699226F;
             HovaTen.HeaderText = "Họ và Tên";
             HovaTen.MinimumWidth = 6;
             HovaTen.Name = "HovaTen";
@@ -391,15 +445,25 @@
             // Email
             // 
             Email.DataPropertyName = "Email";
+            Email.FillWeight = 106.490135F;
             Email.HeaderText = "Email";
             Email.MinimumWidth = 6;
             Email.Name = "Email";
             Email.ReadOnly = true;
             // 
+            // NgaySinh
+            // 
+            NgaySinh.DataPropertyName = "NgaySinh";
+            NgaySinh.FillWeight = 106.490135F;
+            NgaySinh.HeaderText = "Ngày sinh";
+            NgaySinh.MinimumWidth = 6;
+            NgaySinh.Name = "NgaySinh";
+            NgaySinh.ReadOnly = true;
+            // 
             // DienThoai
             // 
             DienThoai.DataPropertyName = "DienThoai";
-            DienThoai.FillWeight = 119.916489F;
+            DienThoai.FillWeight = 127.699226F;
             DienThoai.HeaderText = "Điện Thoại";
             DienThoai.MinimumWidth = 6;
             DienThoai.Name = "DienThoai";
@@ -408,7 +472,7 @@
             // DiaChi
             // 
             DiaChi.DataPropertyName = "DiaChi";
-            DiaChi.FillWeight = 119.916489F;
+            DiaChi.FillWeight = 127.699226F;
             DiaChi.HeaderText = "Địa Chỉ";
             DiaChi.MinimumWidth = 6;
             DiaChi.Name = "DiaChi";
@@ -417,7 +481,7 @@
             // TenDangNhap
             // 
             TenDangNhap.DataPropertyName = "TenDangNhap";
-            TenDangNhap.FillWeight = 119.916489F;
+            TenDangNhap.FillWeight = 127.699226F;
             TenDangNhap.HeaderText = "Tên Đăng Nhập";
             TenDangNhap.MinimumWidth = 6;
             TenDangNhap.Name = "TenDangNhap";
@@ -426,7 +490,7 @@
             // QuyenHan
             // 
             QuyenHan.DataPropertyName = "QuyenHan";
-            QuyenHan.FillWeight = 119.916489F;
+            QuyenHan.FillWeight = 127.699226F;
             QuyenHan.HeaderText = "Quyền Hạn";
             QuyenHan.MinimumWidth = 6;
             QuyenHan.Name = "QuyenHan";
@@ -436,14 +500,13 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.WhiteSmoke;
+            BackColor = Color.FromArgb(192, 255, 255);
             ClientSize = new Size(1516, 1055);
             Controls.Add(groupBox1);
             Controls.Add(groupBox3);
             Name = "frmNhanVien";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "QUẢN LÝ NHÂN VIÊN";
-            WindowState = FormWindowState.Maximized;
             Load += frmNhanVien_Load;
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
@@ -479,9 +542,12 @@
         private Button btnTimKiem;
         private Label label1;
         private TextBox txtEmail;
-        private DataGridViewTextBoxColumn ID;
+        private DateTimePicker dateNgaySinh;
+        private Label label2;
+        private DataGridViewTextBoxColumn STT;
         private DataGridViewTextBoxColumn HovaTen;
         private DataGridViewTextBoxColumn Email;
+        private DataGridViewTextBoxColumn NgaySinh;
         private DataGridViewTextBoxColumn DienThoai;
         private DataGridViewTextBoxColumn DiaChi;
         private DataGridViewTextBoxColumn TenDangNhap;

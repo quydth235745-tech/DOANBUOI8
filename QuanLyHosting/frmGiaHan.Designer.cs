@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             groupBox2 = new GroupBox();
             dgvGiaHan = new DataGridView();
             colIDGiaHan = new DataGridViewTextBoxColumn();
@@ -61,11 +64,13 @@
             btnXoa = new Button();
             btnSua = new Button();
             btnThem = new Button();
+            errorProvider1 = new ErrorProvider(components);
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvGiaHan).BeginInit();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numSoTien).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numSoNam).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             SuspendLayout();
             // 
             // groupBox2
@@ -84,8 +89,25 @@
             dgvGiaHan.AllowUserToAddRows = false;
             dgvGiaHan.AllowUserToDeleteRows = false;
             dgvGiaHan.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvGiaHan.BackgroundColor = Color.LightGray;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.Control;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(192, 192, 255);
+            dataGridViewCellStyle3.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
+            dgvGiaHan.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
             dgvGiaHan.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvGiaHan.Columns.AddRange(new DataGridViewColumn[] { colIDGiaHan, TenKhachHang, LoaiDichVu, TenDichVu, SoNam, SoTien, NgayHetHanMoi });
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = SystemColors.Window;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle4.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(192, 192, 255);
+            dataGridViewCellStyle4.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
+            dgvGiaHan.DefaultCellStyle = dataGridViewCellStyle4;
             dgvGiaHan.Dock = DockStyle.Fill;
             dgvGiaHan.Location = new Point(3, 23);
             dgvGiaHan.MultiSelect = false;
@@ -158,6 +180,7 @@
             // 
             // groupBox1
             // 
+            groupBox1.BackColor = Color.FromArgb(192, 255, 255);
             groupBox1.Controls.Add(numSoTien);
             groupBox1.Controls.Add(label7);
             groupBox1.Controls.Add(label6);
@@ -197,6 +220,7 @@
             numSoTien.Size = new Size(258, 27);
             numSoTien.TabIndex = 38;
             numSoTien.ThousandsSeparator = true;
+            numSoTien.Leave += numSoTien_Leave;
             // 
             // label7
             // 
@@ -278,6 +302,7 @@
             cboDoiTuong.Size = new Size(371, 28);
             cboDoiTuong.TabIndex = 30;
             cboDoiTuong.SelectedIndexChanged += cboDoiTuong_SelectedIndexChanged;
+            cboDoiTuong.Leave += cboDoiTuong_Leave;
             // 
             // label5
             // 
@@ -298,6 +323,7 @@
             cboLoaiDichVu.Size = new Size(371, 28);
             cboLoaiDichVu.TabIndex = 28;
             cboLoaiDichVu.SelectedIndexChanged += cboLoaiDichVu_SelectedIndexChanged;
+            cboLoaiDichVu.Leave += cboLoaiDichVu_Leave;
             // 
             // label1
             // 
@@ -317,6 +343,7 @@
             cboKhachHang.Name = "cboKhachHang";
             cboKhachHang.Size = new Size(371, 28);
             cboKhachHang.TabIndex = 22;
+            cboKhachHang.Leave += cboKhachHang_Leave;
             // 
             // label3
             // 
@@ -330,7 +357,7 @@
             // 
             // btnXuat
             // 
-            btnXuat.BackColor = Color.LightGray;
+            btnXuat.BackColor = Color.WhiteSmoke;
             btnXuat.Font = new Font("Times New Roman", 12F);
             btnXuat.Location = new Point(1361, 283);
             btnXuat.Name = "btnXuat";
@@ -342,7 +369,7 @@
             // 
             // btnNhap
             // 
-            btnNhap.BackColor = Color.LightGray;
+            btnNhap.BackColor = Color.WhiteSmoke;
             btnNhap.Font = new Font("Times New Roman", 12F);
             btnNhap.Location = new Point(1546, 283);
             btnNhap.Name = "btnNhap";
@@ -354,7 +381,7 @@
             // 
             // btnTimKiem
             // 
-            btnTimKiem.BackColor = Color.LightGray;
+            btnTimKiem.BackColor = Color.WhiteSmoke;
             btnTimKiem.Font = new Font("Times New Roman", 12F);
             btnTimKiem.Location = new Point(1171, 283);
             btnTimKiem.Name = "btnTimKiem";
@@ -365,7 +392,7 @@
             // 
             // btnThoat
             // 
-            btnThoat.BackColor = Color.LightGray;
+            btnThoat.BackColor = Color.WhiteSmoke;
             btnThoat.Font = new Font("Times New Roman", 12F);
             btnThoat.Location = new Point(977, 283);
             btnThoat.Name = "btnThoat";
@@ -377,7 +404,7 @@
             // 
             // btnHuyBo
             // 
-            btnHuyBo.BackColor = Color.LightGray;
+            btnHuyBo.BackColor = Color.WhiteSmoke;
             btnHuyBo.Font = new Font("Times New Roman", 12F);
             btnHuyBo.Location = new Point(786, 283);
             btnHuyBo.Name = "btnHuyBo";
@@ -389,7 +416,7 @@
             // 
             // btnLuu
             // 
-            btnLuu.BackColor = Color.LightGray;
+            btnLuu.BackColor = Color.Lime;
             btnLuu.Font = new Font("Times New Roman", 12F);
             btnLuu.ForeColor = Color.Blue;
             btnLuu.Location = new Point(600, 283);
@@ -402,9 +429,9 @@
             // 
             // btnXoa
             // 
-            btnXoa.BackColor = Color.LightGray;
+            btnXoa.BackColor = Color.Red;
             btnXoa.Font = new Font("Times New Roman", 12F);
-            btnXoa.ForeColor = Color.Red;
+            btnXoa.ForeColor = Color.White;
             btnXoa.Location = new Point(410, 283);
             btnXoa.Name = "btnXoa";
             btnXoa.Size = new Size(112, 41);
@@ -415,8 +442,9 @@
             // 
             // btnSua
             // 
-            btnSua.BackColor = Color.LightGray;
+            btnSua.BackColor = Color.DimGray;
             btnSua.Font = new Font("Times New Roman", 12F);
+            btnSua.ForeColor = Color.White;
             btnSua.Location = new Point(232, 283);
             btnSua.Name = "btnSua";
             btnSua.Size = new Size(112, 41);
@@ -427,7 +455,7 @@
             // 
             // btnThem
             // 
-            btnThem.BackColor = Color.LightGray;
+            btnThem.BackColor = Color.FromArgb(255, 255, 192);
             btnThem.Font = new Font("Times New Roman", 12F);
             btnThem.Location = new Point(44, 283);
             btnThem.Name = "btnThem";
@@ -437,10 +465,15 @@
             btnThem.UseVisualStyleBackColor = false;
             btnThem.Click += btnThem_Click;
             // 
+            // errorProvider1
+            // 
+            errorProvider1.ContainerControl = this;
+            // 
             // frmGiaHan
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(192, 255, 255);
             ClientSize = new Size(1837, 930);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
@@ -454,6 +487,7 @@
             groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numSoTien).EndInit();
             ((System.ComponentModel.ISupportInitialize)numSoNam).EndInit();
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
         }
 
@@ -492,5 +526,6 @@
         private DataGridViewTextBoxColumn SoNam;
         private DataGridViewTextBoxColumn SoTien;
         private DataGridViewTextBoxColumn NgayHetHanMoi;
+        private ErrorProvider errorProvider1;
     }
 }

@@ -19,6 +19,8 @@ namespace QuanLyHosting.Data
         public DbSet<Website> Website { get; set; }
         public DbSet<NhaCungCap> NhaCungCap { get; set; }
 
+        public static string taiKhoanDangDung = "";
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
             {
             if (!optionsBuilder.IsConfigured)
